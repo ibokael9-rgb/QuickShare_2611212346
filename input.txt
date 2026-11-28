@@ -1,0 +1,9 @@
+# group 2EQU - algorithm: RR
+# name arrival burst priority
+P1 0 9 1
+P2 1 2 2
+P3 1 8 5
+P4 1 6 5
+P5 1 8 1
+P6 4 4 1
+q 4

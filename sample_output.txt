@@ -1,0 +1,37 @@
+Loaded processes | Round Robin quantum = 4
+Proc       Arrival    Burst   Priority
+P1               0        9          1
+P2               1        2          2
+P3               1        8          5
+P4               1        6          5
+P5               1        8          1
+P6               4        4          1
+
+=== FCFS ===
+Gantt:
+P1 0-9 | P2 9-11 | P3 11-19 | P4 19-25 | P5 25-33 | P6 33-37
+Proc       Finish   Turnaround    Waiting   Response
+P1              9            9          0          0
+P2             11           10          8          8
+P3             19           18         10         10
+P4             25           24         18         18
+P5             33           32         24         24
+P6             37           33         29         29
+Average: waiting = 14.83  turnaround = 21.00  response = 14.83
+
+=== Round Robin (q=4) ===
+Gantt:
+P1 0-4 | P2 4-6 | P3 6-10 | P4 10-14 | P5 14-18 | P6 18-22 | P1 22-26 | P3 26-30 | P4 30-32 | P5 32-36 | P1 36-37
+Proc       Finish   Turnaround    Waiting   Response
+P1             37           37         28          0
+P2              6            5          3          3
+P3             30           29         21          5
+P4             32           31         25          9
+P5             36           35         27         13
+P6             22           18         14         14
+Average: waiting = 19.67  turnaround = 25.83  response = 7.33
+
+=== Comparison (lower average is better) ===
+Waiting     : FCFS is better (FCFS = 14.83, RR = 19.67)
+Turnaround  : FCFS is better (FCFS = 21.00, RR = 25.83)
+Response    : Round Robin is better (FCFS = 14.83, RR = 7.33)
